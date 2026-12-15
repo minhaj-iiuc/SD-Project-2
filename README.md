@@ -1,18 +1,22 @@
-# React + Vite
+# To-Do App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Name:** Md.Minhaj Uddin
+**ID:** C253055
+**Course:** CSE-2340 (Software Development 1), IIUC
 
-Currently, two official plugins are available:
+## What the app does
+A to-do app built with HTML, CSS and plain JavaScript (ES modules). It loads tasks from an API and lets the user add, complete and delete tasks. It shows a count like "3 of 10 completed" and handles loading, error and empty states. Changes live in memory only, so a refresh reloads the list from the API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## API used
+https://jsonplaceholder.typicode.com/todos?_limit=10
 
-## React Compiler
+## What each JS file does
+- `js/api.js`: fetches the tasks from the API. Nothing else.
+- `js/ui.js`: builds and updates the HTML (list, count, loading/error/empty messages).
+- `js/main.js`: holds the data, handles add/complete/delete, and connects api.js with ui.js.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## The hardest part
+The hardest part was keeping each file to its own job. It was tempting to call `fetch` inside `ui.js` or to touch `document` inside `api.js`. I had to think about how `main.js` passes data and functions between the two files. For example, `ui.js` only receives a handler function for the buttons, and `main.js` decides what happens when they are clicked. I also had to remember to change the data first and then call `render()` again, otherwise the page does not update.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# SD-Project-2
-# SD-Project-2
+## How to run
+Open the folder in VS Code and run `index.html` with Live Server (ES modules do not work on file://).
